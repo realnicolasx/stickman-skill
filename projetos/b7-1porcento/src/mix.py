@@ -62,14 +62,20 @@ def cues():
 def main():
     out_dir = os.path.join(ROOT, "build")
     keys = os.path.join(out_dir, "ending_keys.wav")
-    write_ending_keys_wav(R.END_PLAN, R.DURATION, keys, peak=0.09)
+    if R.ENDING:
+        write_ending_keys_wav(R.END_PLAN, R.DURATION, keys, peak=0.09)
+    else:  # no end screen: silent key track keeps the graph identical
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono",
+                        "-t", "%.3f" % R.DURATION, keys], check=True)
     D = R.DURATION
     se = R.EV["speech_end"]
     e0, e1 = R.SC[9][1], R.SC[9][2]
     # music envelope: 0.11 under speech, planned dip during the -1% erosion, lift after speech, fade out
     vol = ("if(lt(t,%.2f),0.16,if(lt(t,%.2f),0.16-0.11*min(1,(t-%.2f)/0.4),if(lt(t,%.2f),0.05+0.11*min(1,(t-%.2f)/0.5),"
            "if(lt(t,%.2f),0.16+0.16*min(1,(t-%.2f)/1.0),0.32*max(0,1-(t-%.2f)/1.4)))))"
-           % (e0, e1, e0, se, e1, D - 1.4, se + 0.1, D - 1.4))
+           % (e0, e1, e0, se, e1, D - 1.4, se + 0.1, D - 1.4)) if R.ENDING else (
+           "if(lt(t,%.2f),0.16,if(lt(t,%.2f),0.16-0.11*min(1,(t-%.2f)/0.4),if(lt(t,%.2f),0.05+0.11*min(1,(t-%.2f)/0.5),"
+           "0.16*max(0,1-(t-%.2f)/0.45))))" % (e0, e1, e0, D - 0.45, e1, D - 0.45))
     cs = cues()
     inputs = ["-i", os.path.join(ROOT, "audio", "narration.wav"), "-i", MUSIC, "-i", keys]
     filt = ["[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,adelay=%d|%d,apad,atrim=0:%.3f[v]" % (R.OFF * 1000, R.OFF * 1000, D),

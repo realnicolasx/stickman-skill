@@ -265,7 +265,8 @@ END_PLAN = EndingPlan(END_LINES, start_frame=int(round(END_START * FPS)) + 6, fp
                       frames_per_character=END_FPC, canvas=(360, 640), font_scale=2, line_y=(96, 126), margin=30,
                       pulse_period=1.2, minimum_opacity=0.42)
 END_COMPLETE_T = END_PLAN.complete_frame / FPS
-DURATION = round(END_COMPLETE_T + 3.1, 3)
+ENDING = False  # user default: video ends when the narration ends (no end screen)
+DURATION = round(END_COMPLETE_T + 3.1, 3) if ENDING else round(EV["speech_end"] + 0.5, 3)
 TOTAL_FRAMES = int(round(DURATION * FPS))
 
 
@@ -741,7 +742,7 @@ SCENES = {"s01-bedroom": s_bedroom, "s02-book": s_book, "s03-pushup": s_pushup, 
 def frame_image(fi):
     t = fi / FPS
     img = Image.new("RGB", (W, H), "#000000")
-    if t >= END_START:
+    if ENDING and t >= END_START:
         s_ending(img, t, fi)
         big = img.resize((360, 640), Image.Resampling.NEAREST)
         big = END_PLAN.draw(big, fi)

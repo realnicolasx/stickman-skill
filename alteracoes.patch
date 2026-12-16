@@ -1,10 +1,10 @@
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,11 +1,17 @@
+@@ -1,11 +1,18 @@
  ---
  name: directing-stickman-videos
 -description: "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 20 styles (minimal line art, VideoScribe-style whiteboard, Greek myth, thriller, retro CRT, pixel art, rubber hose, Ghibli, meme). Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9). Use for 火柴人视频, 白板动画, installation & setup."
-+description: "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 20 styles (minimal line art, VideoScribe-style whiteboard, Greek myth, thriller, retro CRT, pixel art, rubber hose, Ghibli, meme). Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9). Starts every new video with a style/format/viral-topic poll and narrates with ElevenLabs. Use for 火柴人视频, 白板动画, vídeo de palitinho, fazer vídeo, installation & setup."
++description: "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 20 styles (minimal line art, VideoScribe-style whiteboard, Greek myth, thriller, retro CRT, pixel art, rubber hose, Ghibli, meme). Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9). Starts every new video with a style/format/topic/script/voice poll (with ElevenLabs credit estimate) and narrates with ElevenLabs. Use for 火柴人视频, 白板动画, vídeo de palitinho, fazer vídeo, installation & setup."
  ---
  
  # Directing Stickman Videos
@@ -12,7 +12,8 @@
 -- [B9 Whiteboard Animation](references/b9-live-sketch.md): Pure-white `#FEFEFC` canvas, `scripts/b9_sketch_kit.py` rounded pen alphabet + 8-handle editor drags, `scripts/b9_check_stroke_schedule.py` single-pen queue.
 +## Start here: intake poll + ElevenLabs narration (local customization)
 +
-+- **Every new video request starts with the [intake poll](references/video-intake-poll.md):** poll 1 = style (B9 · B3 · B7) + format (9:16 · 16:9) via the multiple-choice question tool (`AskUserQuestion` in Claude Code); poll 2 = 4 viral topic ideas tailored to that style/format/language. Skip only what the user already answered.
++- **Every new video request starts with the [intake poll](references/video-intake-poll.md):** poll 1 = style (B9 · B3 · B7) + format (9:16 · 16:9) via the multiple-choice question tool (`AskUserQuestion` in Claude Code); poll 2 = 4 viral topic ideas tailored to that style/format/language; poll 3 = full script for approval; poll 4 = voice (Brian `CEEotQ77rJAbl6nANYsK` always offered + 5 other ElevenLabs voices, no paid previews) with the credit estimate from `estimate_only`. Nothing paid runs before poll 4 is answered. Skip only what the user already answered.
++- **User defaults for every B style:** no intermediate images sent or shown while producing (save credits; check numerically, deliver only the final MP4), and **the video ends when the narration ends** (~0.5 s tail, short audio fade): no reflective/typewriter end screen or outro, overriding B7's ending default, unless the user asks for one.
 +- **Narration defaults to ElevenLabs** for all narrated B styles (always for B3, B7, B9): follow [ElevenLabs narration](references/elevenlabs-narration.md) and build `narration.wav`/`words.json`/`captions.json` with [`scripts/elevenlabs-narrate.mjs`](scripts/elevenlabs-narrate.mjs). Wherever this Skill says to run `edge-tts-narrate.mjs`, use `elevenlabs-narrate.mjs` instead (same outputs); `edge-tts` is only a fallback the user explicitly chooses.
 +- **B9 is now cream + color:** light-cream `#FBF6E9` canvas, black marker dominant, and semantic blue/red/yellow/green accents via `ink_for(role)` in `scripts/b9_sketch_kit.py` (see [B9 color update](references/b9-live-sketch.md#color-update-cream-paper-and-semantic-markers)). The pen alphabet now includes accents (ã é ç ô…), digits 0–9 and `% $ + =`.
 +
@@ -20,7 +21,7 @@
  - **B8 · Greek Mythology:** Read [B8](references/b8-greek-mythology.md), [approved standard](references/b8-approved-standard.md), [quality gates](references/b8-visual-quality-gates.md) & [B6/B8 cross-platform guide](references/b6-b8-cross-platform-production.md). Drive native 16:9/9:16 6-beat cinema via [`scripts/b8_cinema_presentation_engine.py`](scripts/b8_cinema_presentation_engine.py), [`scripts/b8_captions.py`](scripts/b8_captions.py), & Pantheon cast [`assets/b8/olympian-pantheon-v1/`](assets/b8/olympian-pantheon-v1/olympian-pantheon-board.jpg) (thin black stick-arms, round white ball hands, zero scissor walking); inspect `validate PROJECT --review REPORT` & [`b8-installed-workflow.md`](references/b8-installed-workflow.md) whole-cel checks + [portable delivery](references/b8-local-delivery.md).
  
  - **B10 · Slice of Life / 生活哲思风:** Use the [B10 workflow](references/b10-installed-workflow.md) for native dark or warm scenes, semantic animated captions, Foley and music. Default to no narration.
-@@ -23,7 +29,7 @@
+@@ -23,7 +30,7 @@
  - **A6 · Amber Noir:** read [A6](references/amber-noir.md) when selected, before planning; bypass the A1–A5 direction reference while following the shared A workflow. It owns reference-guided execution, Gemini Puck narration and finishing.
  - **A7 · 橡皮管动画风 / Rubber Hose Animation:** read [production](references/rubber-hose.md), [four-block frozen prompts](references/a7-prompt-contract.md), [visual references](assets/a7/reference-manifest.json) and [actual-output acceptance](references/a7-acceptance.md). Default to the successful MV route: fixed character/style blocks + existing kitchen reference material + compact new scene and timed acting/camera → direct video generation. Use the image as an actual identity/drawing reference, not a compulsory kitchen first frame; no mandatory new still or low-resolution probe for every location. Reuse the [two accepted expanded examples](assets/a7/validated-workflow.json), preserving the thin-line two-tuft hero and 1930s ink-and-paint scenery. Review actual motion, contacts, drawing and sound; matching prompts/reference inputs do not certify output. A7 owns its Model Engine workflow and optional narration/captions; sample lyrics are not default requirements. Bypass A1–A5 rules and B renderers.
  - **A8 · 吉卜力画风 / Studio Ghibli Style:** read [A8 production and acceptance](references/a8-production-guide.md) and [character and style prompts](references/a8-summer-two-roles-prompts.md) before planning. Follow the shared Model Engine workflow. Start in text-to-video. To continue the same scene and action across generations, use the last approved frame of the retained source range as the next clip's start frame, then review the join in motion. For a new scene, reuse the character and drawing descriptions with new scene and action beats. An approved hand-painted character reference is optional for recurring cast when needed. Keep programmatic drawings out of character and first-frame inputs. Match the drawing and motion quality of the approved A8 examples. Reject face or anatomy errors, broken contact, cast swaps, stiff acting and visual drift in source footage. Review the full cut for continuous, visible character-driven story beats, including in MVs.
@@ -29,6 +30,252 @@
  - **B4 · Survival Thriller:** read [visuals](references/b4-survival-storytelling.md), [asset boundary](references/b4-asset-origin.md), [picture animation](references/b4-picture-animation.md), [audio](references/b4-audio-direction.md), [opening](references/b4-opening-direction.md), [typography](references/b4-typography-acceptance.md) and [QA](references/b4-repeatability-check.md). Create story-specific artwork; references/showcases are quality standards only. Require independent `story_asset_origin` plus all existing reviews. Automatically plan and render story-led local picture changes through the body as well as animated text; no reminder to animate is needed. Preserve the white-glove drawing lock; limb animation is not a completion requirement. Apply the first-three-second visual escalation gate and story-led horror visibility gate, keep every opening/body/ending shot at most three seconds, and time meaningful action within that limit against events/actual speech. Crops, subtitle updates, micro-zooms and decoration do not reset an unchanged principal-picture state’s three-second dwell. Use `b4-hook-v1` for landscape and the [approved portrait poster treatment](references/b4-opening-direction.md#native-portrait-opening) for portrait through the [helper](scripts/b4-opening.mjs). Every language/ratio needs separate independent actual-MP4 picture and text reviews; technical checks are not acceptance.
  - **B5 · Avatar Explainer:** read [B5](references/b5-character-explainer.md) and the [default first-preview workflow](references/b5-first-preview.md). **Before composing a first preview or new story, read the latest [approved filled Mei example](references/b5-mei-filled-example.md), watch its [exact approved film](assets/b5/local-baselines/mei-event-relay/approved-sample.mp4), and read the [actual relay stage and Mei rig](examples/b5-mei-event-relay/README.md). Read the [original Mei prompt](references/b5-mei-original-prompt.md) and fill the [Mei scene template](references/b5-mei-scene-template.md).** Portable builds use [`scripts/b5-caption-rig-kit.mjs`](scripts/b5-caption-rig-kit.mjs) (real `paper.png`, `Instrument-Sans-1.ttf` word-flash, RMS 3-state mouth sync, zero watermark/box). Apply [directing structure](references/b5-crazymei-directing-structure.md) and the [motion contract](references/b5-left-stage-motion.md): successive lead visuals and clear handoffs, source proportions, scene richness, and motivated physical action. **CrazyMei + Spider remain the drawing/action standard in both native ratios**; Jensen is historical only. Let the current words choose the ending; never force a side-by-side recap or summary to fill time. [Draw the needed objects, states and contact poses before tweening](references/b5-left-stage-motion.md#draw-needed-states-before-tweening), reusing approved identity/audio and suitable artwork. Use the installed [executable artwork and relay kit](references/b5-art-kit.md), copied by default into each new project: source-drawn contours, complete figure/contact poses, whole cartoon animal states, safe composition and evaluated endpoint handoffs. Prefer graphic substitution and whole-object comic motion over unnecessary animal-joint simulation. Author, render and encode an internal candidate, then inspect that actual candidate once at normal speed with sound, checking motion relay, figures/contact, composition and semantic captions. Inspect suspect frames only as needed; repair and recheck affected intervals and neighbors. Default previews do not require independent storyboard rehearsal, plan-lock, blind PNG/seal/contextual rounds or per-event evidence clips. The [strict formal protocol](references/b5-visual-acceptance.md) remains opt-in. State actual viewing/listening limitations without inventing a pass or replacing unavailable playback with repeated whole-image audits; user acceptance is never inferred.
  
+--- a/references/b7-pixel-theater.md
++++ b/references/b7-pixel-theater.md
+@@ -111,7 +111,10 @@
+ - Preserve clean narration, baseline/VO-SFX and music stems. When changing BGM, replace only the music layer; do not stack a second score over an already mixed master or unnecessarily regenerate picture/voice/SFX. Keep music rights/credit alongside delivery, not burned over essential art.
+ - Check joins, masking, peaks, loudness, mono and small-speaker translation in the **encoded** mix. State platform targets only when actually specified. Meters and band-limited simulations do not prove listening quality; record real playback/listening and unavailable checks honestly, with user review where needed.
+ 
+-## Reflective ending — required default unless the user overrides it
++## Reflective ending — OFF by default for this user (local customization)
++
++**User override:** the video ends when the narration ends (cut ≈0.5 s after the last word, short audio fade). Do not add the typewriter reflection, its keystroke Foley or any end screen unless the user asks for one in this project. The rules below apply only when the user requests a reflective ending; the required `EndingPlan` close in the Anti-Single-Shot Lock is likewise optional here.
++
+ 
+ 1. Resolve the story in its own location, then add **one short, earned reflection**, not a generic motivational slogan. Do not copy the fast-forward quote into unrelated stories. No comment/share CTA and no extra quote narration by default. Wait until the final spoken line has finished; keep the original voice unchanged.
+ 2. Use the same crisp bitmap lettering at a modest size, with clear hierarchy and safe margins. Reveal it character by character like a pixel typewriter; keep each full line's origin fixed, rather than recentering the growing substring. In the 1920×1080 V11 benchmark the overlay works at 640×360, font scale 3, then nearest-neighbor 3×. Recompose other ratios. Keep the completed reflection readable for roughly **2–3 seconds**.
+--- a/references/b9-live-sketch.md
++++ b/references/b9-live-sketch.md
+@@ -6,12 +6,28 @@
+ 
+ ## Visual identity and explanatory method
+ 
+-- White canvas, organic fine black pen lines, simple expressive round-headed stick figures, handwritten labels and restrained red/gray emphasis. Match visible pen ends, irregularity, face/contour shapes and apparent line weight to the approved references; one width parameter is insufficient.
++- Light-cream canvas (`#FBF6E9`), organic fine pen lines that are mostly black, simple expressive round-headed stick figures, handwritten labels and **meaningful color accents** in blue, red, yellow and green (see the color update below). Match visible pen ends, irregularity, face/contour shapes and apparent line weight to the approved references; one width parameter is insufficient.
+ - The drawing process is the main action: authored strokes grow along their actual paths with semantic onset, within-stroke speed changes, pen lifts and deliberate pauses. Apply the single-pen scheduling rule below across the entire current canvas. Do not scan/reveal a finished picture or animate a completed icon as a substitute for drawing.
+ - Build one coherent explanation across adjacent semantic beats when appropriate. Retain useful ink, then add the action, support, comparison, cause and result. New content must explain something; ink count, filled space and continuous decorative lines do not prove richness.
+ - Independently draw new story/shot objects. Reuse renderer code, curve algorithms, pen grammar and lettering methods; do not move completed people, phones, beds, brains or icons from another shot/story into the new shot. A same-script ratio adaptation may recompose that shot's original editable strokes and rerender its authored events.
+ - Choose people, close-ups, objects, quantities, relationships or steps according to the narration. Do not begin every phrase by redrawing the same head and body. Action clauses should establish the relevant action/contact before peripheral details.
+ 
++## Color update: cream paper and semantic markers
++
++This local update supersedes the earlier pure-white canvas and red/gray-only emphasis for **new** B9 films. Re-renders of old approved projects may keep `LEGACY_WHITE_BG` (`#FEFEFC`) if the user wants them unchanged.
++
++- **Canvas:** `CANVAS_BG = #FBF6E9`, a light cream paper — slightly warmer than white, never beige/yellow enough to look like a different style. No texture, grid or border.
++- **Black (`INK #161616`) stays dominant** (roughly 70–85 % of all ink): people, main contours, most handwritten labels, cursor.
++- **Color carries meaning, chosen with intelligence**, through `pen.add_path(..., role="...")` / `pen.add_label(..., role="...")` or `ink_for(role)`:
++  - **Blue `#1F5FBF`** — information, process/flow arrows, steps, data, technology, water, cold, calm, trust.
++  - **Red `#C82B24`** — problem, danger, error, loss/cost, warning, "wrong", crossing-out, the one word that must hit.
++  - **Yellow `#E8A800`** — idea/insight, energy, light/sun, attention sparks, underlines/starbursts/rays. Use it for **marks around** things, not for long text (lower contrast on cream); short labels of ≤ 2 words are acceptable.
++  - **Green `#2E8B3F`** — solution, success, growth, money gained, health, nature, checkmarks, "right"/go.
++- One meaning per color for the **whole film** (if red = "custo", it never means "bom" later). Typical pattern: problem drawn in black with a red mark → blue process arrow → yellow insight spark → green result/check.
++- Color a whole stroke or a short accent stroke; do not rainbow-color every object, fill large areas, or recolor existing ink mid-shot unless the color change *is* the explanation (e.g., red bar turning green after the fix, drawn as a new stroke).
++- Captions stay static gray handwritten (`#565656`); selection UI stays `SEL_BLUE` with cream-filled handles.
++- The pen alphabet now draws Portuguese/Spanish/French accents (ã õ á é ê ç à ü…), all digits 0–9 and `% $ + =`; still verify every glyph actually renders for the chosen language before production.
++
+ ## One pen, across all drawing groups
+ 
+ New B9 work must visibly feel drawn **one stroke after another**, not like several invisible pens working together. Use one global writing queue for the current canvas, including people, props, lettering, arrows, boxes and late additions. Complete the active path, lift/travel, then begin the next. Serial paths inside each group are insufficient when different groups overlap. Static captions and already-completed ink do not consume the writing queue.
+@@ -48,7 +64,7 @@
+ 
+ For each spoken semantic unit record: actual speech interval and text → explanatory goal → first meaningful action/contact → newly drawn elements and relations → retained ink → authored stroke onset/speed/pause → necessary edit and why → readable result. Set each target ratio's reading order and layout before rendering. Do not divide speech into equal-time blocks or assign every group a duration solely by path length.
+ 
+-Use a project-local, inspected code renderer (importing [`scripts/b9_sketch_kit.py`](../scripts/b9_sketch_kit.py) for borderless `#FEFEFC` canvas, `build_rounded_glyph`/`layout_rounded_text` smooth rounded monoline pen lettering, `SerialPen` non-overlapping stroke queue, and `draw_handles`/`draw_cursor`/`draw_b9_caption` for paused-pen continuous 8-handle marquee drags — avoid outer border boxes, background grids, or angular polyline fonts) that consumes editable stroke/event data and verifies `peak_simultaneous_writing == 1` via [`scripts/b9_check_stroke_schedule.py`](../scripts/b9_check_stroke_schedule.py). The shared B1–B4 manifest painter/CLI does **not** implement B9; do not alias `--style B9` to B1, promise an existing generic B9 command, or present a V29 rerender as a new story. The original sample project renderer had historical local imports; `b9_sketch_kit.py` provides the portable drawing/lettering foundation for new stories. Author and verify the needed local implementation before making production claims.
++Use a project-local, inspected code renderer (importing [`scripts/b9_sketch_kit.py`](../scripts/b9_sketch_kit.py) for borderless light-cream `#FBF6E9` canvas, semantic `ink_for(role)` marker colors, `build_rounded_glyph`/`layout_rounded_text` smooth rounded monoline pen lettering, `SerialPen` non-overlapping stroke queue, and `draw_handles`/`draw_cursor`/`draw_b9_caption` for paused-pen continuous 8-handle marquee drags — avoid outer border boxes, background grids, or angular polyline fonts) that consumes editable stroke/event data and verifies `peak_simultaneous_writing == 1` via [`scripts/b9_check_stroke_schedule.py`](../scripts/b9_check_stroke_schedule.py). The shared B1–B4 manifest painter/CLI does **not** implement B9; do not alias `--style B9` to B1, promise an existing generic B9 command, or present a V29 rerender as a new story. The original sample project renderer had historical local imports; `b9_sketch_kit.py` provides the portable drawing/lettering foundation for new stories. Author and verify the needed local implementation before making production claims.
+ 
+ Calibrate representative continuous processes from both early and later parts internally, then complete the authorized scope. Reuse valid prior approvals; this is not an extra user approval stage. If the environment cannot actually render the required process, report that specific limitation instead of delivering a static or different-style fallback as B9.
+ 
+@@ -60,7 +76,7 @@
+ | Growing quantities/components | Meaningful horizontal/local groups | Downward accumulation with readable gaps | New components drawn individually; selection, move, alignment and release readable |
+ | Cause/input and outcome | Separate readable regions | Upper/lower regions | Redraw arrows and anchor labels to the actual objects |
+ | Physical action/contact | Space for action and supporting surfaces | Recompose close-up/action/result for narrow frame | Hands, props, supports and action direction remain visible |
+-| Cumulative ending | Keep start and build a complete outcome | Use vertical layers for start, support and result | Necessary earlier ink retained; complete explanation; white canvas ending |
++| Cumulative ending | Keep start and build a complete outcome | Use vertical layers for start, support and result | Necessary earlier ink retained; complete explanation; clean cream canvas ending |
+ 
+ Recompose **original editable geometry**, then rerender actual stroke events. Do not crop, pad, stretch or shrink a finished opposite-ratio picture/video. Preserve each stroke's designed rhythm; redraw relation/contact paths as needed. Calibrate visual pen weight separately from geometric scaling. Move arrows, hands, supports, labels and UI coordinates with their owners; inspect the actual encoded output. Do not shrink all objects to fit or impose identical centering on every scene. Only produce the requested ratio(s).
+ 
+@@ -74,7 +90,7 @@
+ 
+ ## Voice, music, effects and clean ending
+ 
+-Brian is the approved sample/source-project voice. Preserve accepted audio for that story and ratio adaptations. For a new story, honor explicit language/voice choices before the style's Brian reference/default; use authorized audio suited to that language. Never copy old-story speech into a new script or automatically regenerate an approved recording.
++Narration provider is [ElevenLabs](elevenlabs-narration.md) by default (connector or API → `scripts/elevenlabs-narrate.mjs`). Brian is the approved sample/source-project voice. Preserve accepted audio for that story and ratio adaptations. For a new story, honor explicit language/voice choices before the style's Brian reference/default; use authorized audio suited to that language. Never copy old-story speech into a new script or automatically regenerate an approved recording.
+ 
+ Plan restrained short taps, meaningful state cues and soft contact sounds under the voice, with natural breathing when required by the story. Avoid scratchy pencil beds, long scrolling friction and cloth rustle; do not score every pen stroke. Keep useful action feedback and intentional quiet. Preserve approved reference audio and its separate rights records; the new-film default below does not alter existing sample permissions.
+ 
+@@ -92,7 +108,7 @@
+ 
+ Save actual-used track evidence in `music-provenance.json` and ready-to-paste notice/credits in `music-credits.md` (or existing equivalents). A mixed track belongs in `tracks_actually_used`, never `recommended_only` or `not_used`. Record whether the delivery is a local preview or cleared for the declared use, preserve unresolved limitations and listen to the actual encoded mix independently of license checks.
+ 
+-Use clean cuts between explanation canvases, starting the new drawing when its first mark is visible; no crossfade, transparent duplicate, ghost trail or mixed canvases. End on the story's completed white-canvas explanation, without an automatic fade-to-black. Do not impose the old battery/bed objects on new topics.
++Use clean cuts between explanation canvases, starting the new drawing when its first mark is visible; no crossfade, transparent duplicate, ghost trail or mixed canvases. End on the story's completed cream-canvas explanation, without an automatic fade-to-black. Do not impose the old battery/bed objects on new topics.
+ 
+ ## Required handoff
+ 
+--- a/references/cross-platform-code-animation.md
++++ b/references/cross-platform-code-animation.md
+@@ -14,7 +14,7 @@
+ >      - **B8**: **Exclusively** `--reference` from `assets/b8/olympian-pantheon-v1/` (`zeus`, `poseidon`, `hades`, `athena`, `prometheus`) or `assets/b8/approved-midas-r3-v1/` (**NEVER** pass external non-stickman benchmark frames into character/hand `--reference`!). Enforce the **Pre-Render Cast Library Stickman Audit Gate** (mature oval `#FFFFFF` face + sleeveless Greek tunic + `4–5px` thin solid black single-line stickman arms + zero-finger small round white ball hands across ALL cast & macro hands) and the **6-Beat Cinema Presentation Structure (`0%` flat-floor scissor-walking)** in [`scripts/b8_cinema_presentation_engine.py`](../scripts/b8_cinema_presentation_engine.py).
+ >      - **B3, B7, B9**: **100% deterministic procedural code rendering** — `0` AI raster image calls.
+ > 5. **VOICE-LED WORD-ONSET RHYTHM (`words.json`), ZERO UNSPOKEN PPT TEXT & MINIMALIST FOCAL BUDGET**:
+->    - **Natural 1× Continuous Speech (`edge-tts-narrate.mjs` `WordBoundary`)**: Synthesize ONE continuous `1×` track (never slow speech or inject artificial silence pauses to inflate runtime) and capture exact millisecond word timestamps into `words.json`.
++>    - **Natural 1× Continuous Speech (`elevenlabs-narrate.mjs` by default; `edge-tts-narrate.mjs` only as explicit fallback)**: Synthesize ONE continuous `1×` track (never slow speech or inject artificial silence pauses to inflate runtime) and capture exact millisecond word timestamps into `words.json`.
+ >    - **Spoken-Word Element Triggering (`wordAt` / `relWordAt`)**: Every new heading phrase, icon, card, prop, arrow, or state flip MUST enter at the exact spoken `word.start` (`relWordAt(words, shotStart, ...)`) when that concept is voiced — **strictly forbid front-loaded `0.12s / 0.30s / 0.45s` machine-gun bursts**.
+ >    - **Zero Unspoken PPT Subheaders**: On-screen display text may ONLY distill 1–4 core keywords actually spoken in that beat — never invent extra unspoken explanatory sentences that force eyes and ears to compete.
+ >    - **In-Scene Progressive Continuity & Minimalist Budget**: Evolve states in place across consecutive phrases (like B1 `Write -> Edit -> Refresh` or B2 filling an existing blank notepad on spoken words) instead of flashing new card decks every cut; keep at most `1` primary subject + `1` supporting prop/card beside short spoken headings (`>= 55%` clean paper whitespace in `B1, B2, B5, B9`).
+@@ -34,7 +34,8 @@
+ | [`scripts/b7_pixel_primitives.py`](../scripts/b7_pixel_primitives.py) & [`scripts/b7_reflective_ending.py`](../scripts/b7_reflective_ending.py) | Official B7 bitmap `GLYPHS`, `BAYER` sky dithering, 2-bone pixel actor, `upscale(img, 6)` (`320×180 -> 1920×1080`), and `EndingPlan` mechanical-key sky typewriter. |
+ | [`scripts/b8_midas_replay.py`](../scripts/b8_midas_replay.py) | Reference `60fps` whole-cel compositor helpers (`stamp`, `camera`, `shadow`, `gold`, `material`). |
+ | [`scripts/b4-lock-region.mjs`](../scripts/b4-lock-region.mjs) | Locks `before -> after` B4 state edits strictly to the changed pixel region (`outside <= 0.0005`). |
+-| [`scripts/edge-tts-narrate.mjs`](../scripts/edge-tts-narrate.mjs) | Continuous `1×` `edge-tts` `WordBoundary` narrator emitting `narration.wav`, `narration.m4a`, real millisecond `words.json`, verbatim `captions.json`, and `timings.json`. |
++| [`scripts/elevenlabs-narrate.mjs`](../scripts/elevenlabs-narrate.mjs) | **Default narrator.** ElevenLabs take (API `/with-timestamps` or connector take + Scribe words) → same `narration.wav`, `narration.m4a`, `words.json`, `captions.json`, `timings.json` outputs as below. See [ElevenLabs narration](elevenlabs-narration.md). |
++| [`scripts/edge-tts-narrate.mjs`](../scripts/edge-tts-narrate.mjs) | *Fallback only when the user explicitly chooses it.* Continuous `1×` `edge-tts` `WordBoundary` narrator emitting `narration.wav`, `narration.m4a`, real millisecond `words.json`, verbatim `captions.json`, and `timings.json`. |
+ | [`scripts/b5-caption-rig-kit.mjs`](../scripts/b5-caption-rig-kit.mjs) | Official B5 `Instrument-Sans-1.ttf` 2-line word-flash caption engine (`#B5AFA7 -> #1E1C1A` + `#D7372C` box), `16kHz` RMS 3-state mouth sync (`0.0px` drift), `paper.png` ground, single-junction `/|\` below-chin presenter shoulders (`0` dangling rest balls + foreground `drawB5CartoonGlove` on raised gestures only), and `drawB5NormalStickman` / `solveB5LimbIK` bent-elbow left-stage actors. |
+ 
+ ---
+@@ -49,4 +50,4 @@
+ - **B6 · Dynamic Meme Animation**: Persistent `2K` matte-gouache stages + `StageCamera25D` intra-scene `0.95x↔2.26x` accordion whip push-ins over foreground table/counter, whip-pans (`swish` Foley), and pull-backs; closed-contour coats + ~48% chin-anchored meme heads composited **above** Sample-1 `#2B1D19` stick-arms; `b6_caption.py` `ArchivoBlack` captions; ZERO floating sticker price boxes or dark bottom bars.
+ - **B7 · 16-Bit Pixel Theater**: `>= 4` multi-shot `320×180` integer pixel metaphors & macro inserts (`px_line`, `px_circle`, `NEAREST` sub-canvas zooms, zero anti-aliased vector shapes) upscaled `6×` to `1920×1080`, ending with mandatory `EndingPlan` sky typewriter + mechanical key ticks.
+ - **B8 · Greek Mythology**: `100%` Olympian Stickman Pantheon character lock (`mature oval #FFFFFF face + sleeveless Greek tunic + thin solid black single-line stickman arms + zero-finger small round white ball hands`, verified on a pre-render Cast Audit Board) staged inside the **6-Beat Cinema Presentation Structure (`0%` flat-floor scissor-walking)** via `scripts/b8_cinema_presentation_engine.py` and restrained `scripts/b8_captions.py` cinema subtitles (zero dark bottom box).
+-- **B9 · Whiteboard Sketch**: Borderless pure `#FEFEFC` canvas at `2×` supersampling, smooth rounded mixed-case pen alphabet (`scripts/b9_sketch_kit.py`), strict sequential single-pen stroke queue (`b9_check_stroke_schedule.py` `peak_simultaneous_writing == 1`), and mandatory paused-pen live mouse marquee selection + 8-handle drag/resize editing.
++- **B9 · Whiteboard Sketch**: Borderless light-cream `#FBF6E9` canvas (black-dominant ink + semantic blue/red/yellow/green markers via `ink_for(role)`) at `2×` supersampling, smooth rounded mixed-case pen alphabet (`scripts/b9_sketch_kit.py`), strict sequential single-pen stroke queue (`b9_check_stroke_schedule.py` `peak_simultaneous_writing == 1`), and mandatory paused-pen live mouse marquee selection + 8-handle drag/resize editing.
+--- /dev/null
++++ b/references/elevenlabs-narration.md
+@@ -0,0 +1,56 @@
++# ElevenLabs narration (default narrator for B · Code Engine)
++
++ElevenLabs is the **default narrator for every narrated B film, and always for B3, B7 and B9**. It replaces `edge-tts` as the default; use `scripts/edge-tts-narrate.mjs` only when the user explicitly asks for the free Microsoft voice or when neither ElevenLabs route is available (say so, never switch silently). Style rules that name a specific voice (for example Brian in B4/B9 samples) still apply when the user keeps that voice; ElevenLabs is the provider, the style decides the voice character.
++
++Both routes below end in `scripts/elevenlabs-narrate.mjs`, which writes the same files every renderer already consumes: `narration.wav`, `narration.m4a`, `words.json`, `captions.json`, `timings.json` (plus `provider`, `route`, `voiceId`, `modelId`, `tokenDrift`). The word cleaner keeps accents, so Portuguese/Spanish/French captions align correctly.
++
++## Script file
++
++```json
++{
++  "voiceId": "<from creative_list_voices or the user — never invented>",
++  "voiceName": "<name shown in the list>",
++  "modelId": "eleven_multilingual_v2",
++  "languageCode": "pt",
++  "leadSec": 0.20,
++  "tailSec": 0.45,
++  "lines": [{ "shot": 1, "text": "Frase falada.", "caption": "Frase falada." }]
++}
++```
++
++- Narration language = the language the user writes in, unless they choose another. For Brazilian Portuguese use `languageCode: "pt"` and a Brazilian voice.
++- Model: `eleven_multilingual_v2` (stable, best for pt/es/fr) by default; `eleven_v3`/`eleven_v4` when the user wants expressive audio tags such as `[whispers]` or `[laughs]`. Do not put audio tags in captions.
++- Write numbers, currencies and acronyms in `text` the way they should be spoken ("dez reais", not "R$10") and keep the visual form in `caption`. This keeps `tokenDrift` at 0.
++
++## Route 1 — ElevenLabs connector (MCP), no API key needed
++
++Use this when the `creative_*` ElevenLabs tools are available.
++
++1. **Voice:** chosen by the user in the [intake poll](video-intake-poll.md#step-4--voice--credit-cost-fourth-poll) step 4: Brian – Conversational & Educational (`CEEotQ77rJAbl6nANYsK`) is always offered, plus 5 other voices found with `creative_list_voices` (`languages: ["pt"]` or the narration language; B3 calm/serious/deep, B7 warm storyteller, B9 clear/friendly/informative). Never generate voice samples or script previews to help the choice: the user can play each voice's own free preview on ElevenLabs. Price the approved script first with `creative_generate_speech` + `estimate_only: true` (free) and show the credits in the poll. Reuse the same voice for the whole film and its ratio versions.
++2. **One flow:** `creative_create_flow` first, then pass its `flow_id` to every call below.
++3. **Speech:** `creative_generate_speech` with the full narration text (all lines joined, exactly as in `script.json`), `voice_id`, `model_id`, `generations_count: 1`. Poll `creative_get_flow_run_status` until `all_completed`. Never call generate again to "retry" — each call is billed.
++4. **Word timings:** pin the take with `creative_add_flow_asset_node` (its `generation_id`), then `creative_transcribe_audio` with `model_id: "eleven_scribe_v1"` and `connect_from: [<that node_id>]`. Poll until complete; save the `words` list (or download `words_download_url`) as `scribe.json`.
++5. **Download** the speech file from its generation link as `take.mp3` (or `.wav`).
++6. **Build the narration package:**
++
++```sh
++node scripts/elevenlabs-narrate.mjs /abs/project/script.json /abs/project/audio --audio /abs/project/take.mp3 --words /abs/project/scribe.json
++```
++
++If the download host is blocked in the current sandbox, report that specific limitation (and the generation link) instead of falling back to another voice.
++
++## Route 2 — API key
++
++When `ELEVENLABS_API_KEY` is set (and `api.elevenlabs.io` is reachable), one command generates the take **and** exact character timestamps (`/with-timestamps`), no transcription step:
++
++```sh
++node scripts/elevenlabs-narrate.mjs /abs/project/script.json /abs/project/audio
++```
++
++Never ask the user to paste the key into chat; on hosts that offer a secure credential form, use it.
++
++## Checks before rendering
++
++- `tokenDrift` printed by the script must be `0`, or explained (numbers/symbols spoken as several words). Otherwise fix `text` vs `caption` and rebuild — **do not** regenerate the voice just to fix captions; the import route can be rerun on the same take for free.
++- Listen to the actual `narration.wav` once at normal speed: pronunciation of names/numbers, no cut words, natural pace. Regenerate (one new take) only for a real speech defect, with the user's OK if credits matter.
++- Record `voiceId`, `voiceName`, `modelId`, route and take link in the project's production record; ElevenLabs output is the user's generated audio under their ElevenLabs plan terms (commercial use depends on their plan — mention it in the delivery notice).
+--- /dev/null
++++ b/references/video-intake-poll.md
+@@ -0,0 +1,75 @@
++# Video intake poll (enquete de produção)
++
++Whenever the user asks to make/produce a video ("faz um vídeo", "vamos produzir", "make a video", `/directing-stickman-videos` with no full brief), run this poll **before** any rendering or paid generation. Skip only the questions the user already answered in their message (e.g. "B9 9:16 sobre café" skips steps 1–2). Ask in the user's language.
++
++Use the host's multiple-choice question tool (in Claude Code: `AskUserQuestion`). On hosts without one, show the same options as a short numbered list and wait for the answer.
++
++**Nothing is spent before step 4 is answered:** no speech generation, no voice previews, no transcription. Listing voices and `estimate_only` price checks are free and allowed.
++
++## Step 1 — style and format (one poll, two questions)
++
++**Question 1 · Estilo** (single choice)
++
++| Option | Description to show |
++| --- | --- |
++| B9 · Quadro branco (Recommended) | Desenho ao vivo em fundo creme, traço preto com cores que explicam (azul, vermelho, amarelo, verde). Ideal para explicar ideias, dinheiro, ciência, curiosidades. |
++| B3 · TV Retrô | Tela CRT antiga, clima de mistério/suspense, silhuetas brancas com toques de vermelho. Ideal para mistérios, casos estranhos, psicologia. |
++| B7 · Pixel art | Cenas em pixel art estilo videogame, personagem pequeno vivendo a história. Ideal para histórias, lições de vida, jornada/superação. |
++
++**Question 2 · Formato** (single choice)
++
++| Option | Description to show |
++| --- | --- |
++| 9:16 vertical | Shorts, Reels, TikTok. |
++| 16:9 horizontal | YouTube tradicional. |
++
++If the user already said where it will be posted, preselect accordingly (TikTok/Reels/Shorts → 9:16) and skip the question.
++
++## Step 2 — viral topic ideas (second poll)
++
++Generate **4 fresh topic ideas** tailored to the chosen style, format and the user's language/country (Brazilian topics for PT-BR users). Each option:
++
++- `label`: a short, hooky working title (≤ 5–6 words).
++- `description`: the hook in one line + why it can go viral (curiosity gap, surprising number, relatable pain, "ninguém te conta isso"…), and the suggested duration (Shorts 30–60 s; 16:9 60–120 s unless the user asked otherwise).
++
++Match the style:
++
++- **B9** — explainers that benefit from drawing step by step: money/personal finance, how-something-works, psychology/habits, science curiosities, "por que X acontece".
++- **B3** — mysteries, unexplained events, creepy-but-true facts, psychology experiments, internet legends (no real private individuals; keep true crime respectful and factual).
++- **B7** — short stories with a lesson, a character's journey, "e se…" scenarios, motivation through a mini-plot, historical anecdotes.
++
++Rules: no repeated ideas within the conversation; no medical/financial promises, defamation or real private people; avoid topics that require copyrighted characters. The user can always type their own topic via "Other".
++
++## Step 3 — script approval (third poll)
++
++Write the full narration script for the chosen topic **before** choosing or generating any voice. Show it in the chat message right before the poll, numbered by line, exactly as it will be spoken (numbers as the caption form, e.g. "1%"; note the spoken form only if it is unusual). Include the estimated spoken duration (≈ 2.6–2.8 words per second in PT-BR) and the character count of the spoken text.
++
++Ask one question · **Roteiro**:
++
++| Option | Meaning |
++| --- | --- |
++| Aprovar roteiro (Recommended) | Go on to the voice poll with this exact text. |
++| Mais curto | Tighten to the lower end of the duration and show it again. |
++| Mais impactante | Stronger hook/payoff, same length; show it again. |
++
++"Other" lets the user type their own edits. Repeat this step until approved; never generate speech for an unapproved script.
++
++## Step 4 — voice + credit cost (fourth poll)
++
++1. Search voices with `creative_list_voices` (free) in the narration language, filtered for the style's character (B7 warm storyteller, B3 calm/serious/deep, B9 clear/friendly/educational). Do **not** generate samples or read the script with any voice: the user listens to each voice's own `preview_url` on ElevenLabs if they want. No preview costs credits.
++2. Price the approved script with `creative_generate_speech` using `estimate_only: true` (same text, model and `generations_count: 1`). This is free. Report the credit cost in the question text, e.g. "≈ 250 créditos ElevenLabs (texto de 524 caracteres, eleven_multilingual_v2)". If the estimate call is unavailable, estimate from the character count and say it is an estimate.
++3. Offer **Brian + 5 other voices**. Because the question tool shows at most 4 options per question, ask **two questions in the same poll**:
++   - **Voz masculina:** option 1 always `Brian – Conversational & Educational` (voice_id `CEEotQ77rJAbl6nANYsK`, Brazilian male, saved in the user's ElevenLabs account; the user's preferred voice, "(Recommended)" unless the topic clearly needs another character) + 2 other male voices + `Prefiro uma voz feminina`.
++   - **Voz feminina:** 3 female voices + `Prefiro uma voz masculina`.
++   Each voice `description`: one line on timbre/feel + why it fits this video. Put the credit estimate in the first question's text. The user picks one real voice in one question and the "prefiro…" option in the other; if both questions name a voice, use the one from the first question and say so. Voices come only from `creative_list_voices`; on hosts without a question tool, show the same 6 voices as a numbered list.
++   If the narration language is not Portuguese, keep Brian only if he speaks it with `eleven_multilingual_v2`, and say so in his description.
++4. Only after the answer: generate the speech once (`generations_count: 1`) with the chosen voice and approved script, and follow [ElevenLabs narration](elevenlabs-narration.md).
++
++## After the poll
++
++Confirm in one line (style · format · topic · duration · voice · credits) and continue the selected style's normal workflow.
++
++## Production defaults that come from this user (apply to every B style)
++
++- **No intermediate images.** Do not send stills, contact sheets or previews to the user while producing, and keep self-inspection images to the minimum (one small final contact sheet at most, only when a real problem is suspected). Check layout numerically (caption widths, reach/IK errors, frame scans) instead. Deliver only the final MP4.
++- **The video ends when the narration ends.** No reflective/typewriter end screen, title card or outro: cut about 0.5 s after the last spoken word, with a short audio fade (≈0.4 s) on music/effects. This overrides the B7 "reflective ending" default and any other style's end card unless the user asks for one.
 --- a/scripts/b9_sketch_kit.py
 +++ b/scripts/b9_sketch_kit.py
 @@ -4,18 +4,43 @@
@@ -424,203 +671,3 @@
 +  console.error(`warning: spoken words (${spoken}) differ from script words (${scripted}) by ${tokenDrift}; check captions.json against the audio (numbers/symbols are often spoken as several words).`);
 +}
 +console.log(JSON.stringify({ provider: 'elevenlabs', route, narrationWav, narrationM4a, duration: totalDur, wordCount: words.length, captionCount: captions.length, shotCount: shots.length, tokenDrift }));
---- /dev/null
-+++ b/references/elevenlabs-narration.md
-@@ -0,0 +1,56 @@
-+# ElevenLabs narration (default narrator for B · Code Engine)
-+
-+ElevenLabs is the **default narrator for every narrated B film, and always for B3, B7 and B9**. It replaces `edge-tts` as the default; use `scripts/edge-tts-narrate.mjs` only when the user explicitly asks for the free Microsoft voice or when neither ElevenLabs route is available (say so, never switch silently). Style rules that name a specific voice (for example Brian in B4/B9 samples) still apply when the user keeps that voice; ElevenLabs is the provider, the style decides the voice character.
-+
-+Both routes below end in `scripts/elevenlabs-narrate.mjs`, which writes the same files every renderer already consumes: `narration.wav`, `narration.m4a`, `words.json`, `captions.json`, `timings.json` (plus `provider`, `route`, `voiceId`, `modelId`, `tokenDrift`). The word cleaner keeps accents, so Portuguese/Spanish/French captions align correctly.
-+
-+## Script file
-+
-+```json
-+{
-+  "voiceId": "<from creative_list_voices or the user — never invented>",
-+  "voiceName": "<name shown in the list>",
-+  "modelId": "eleven_multilingual_v2",
-+  "languageCode": "pt",
-+  "leadSec": 0.20,
-+  "tailSec": 0.45,
-+  "lines": [{ "shot": 1, "text": "Frase falada.", "caption": "Frase falada." }]
-+}
-+```
-+
-+- Narration language = the language the user writes in, unless they choose another. For Brazilian Portuguese use `languageCode: "pt"` and a Brazilian voice.
-+- Model: `eleven_multilingual_v2` (stable, best for pt/es/fr) by default; `eleven_v3`/`eleven_v4` when the user wants expressive audio tags such as `[whispers]` or `[laughs]`. Do not put audio tags in captions.
-+- Write numbers, currencies and acronyms in `text` the way they should be spoken ("dez reais", not "R$10") and keep the visual form in `caption`. This keeps `tokenDrift` at 0.
-+
-+## Route 1 — ElevenLabs connector (MCP), no API key needed
-+
-+Use this when the `creative_*` ElevenLabs tools are available.
-+
-+1. **Voice:** `creative_list_voices` with `languages: ["pt"]` (or the narration language) plus search/descriptives that fit the style: B3 retro-TV mystery → calm, serious, deep; B7 pixel story → warm, upbeat storyteller; B9 whiteboard explainer → clear, friendly, informative (`use_cases: ["informative_educational"]`). Pick one, tell the user which and why; do not ask them to choose first. Reuse the same voice for the whole film and its ratio versions.
-+2. **One flow:** `creative_create_flow` first, then pass its `flow_id` to every call below.
-+3. **Speech:** `creative_generate_speech` with the full narration text (all lines joined, exactly as in `script.json`), `voice_id`, `model_id`, `generations_count: 1`. Poll `creative_get_flow_run_status` until `all_completed`. Never call generate again to "retry" — each call is billed.
-+4. **Word timings:** pin the take with `creative_add_flow_asset_node` (its `generation_id`), then `creative_transcribe_audio` with `model_id: "eleven_scribe_v1"` and `connect_from: [<that node_id>]`. Poll until complete; save the `words` list (or download `words_download_url`) as `scribe.json`.
-+5. **Download** the speech file from its generation link as `take.mp3` (or `.wav`).
-+6. **Build the narration package:**
-+
-+```sh
-+node scripts/elevenlabs-narrate.mjs /abs/project/script.json /abs/project/audio --audio /abs/project/take.mp3 --words /abs/project/scribe.json
-+```
-+
-+If the download host is blocked in the current sandbox, report that specific limitation (and the generation link) instead of falling back to another voice.
-+
-+## Route 2 — API key
-+
-+When `ELEVENLABS_API_KEY` is set (and `api.elevenlabs.io` is reachable), one command generates the take **and** exact character timestamps (`/with-timestamps`), no transcription step:
-+
-+```sh
-+node scripts/elevenlabs-narrate.mjs /abs/project/script.json /abs/project/audio
-+```
-+
-+Never ask the user to paste the key into chat; on hosts that offer a secure credential form, use it.
-+
-+## Checks before rendering
-+
-+- `tokenDrift` printed by the script must be `0`, or explained (numbers/symbols spoken as several words). Otherwise fix `text` vs `caption` and rebuild — **do not** regenerate the voice just to fix captions; the import route can be rerun on the same take for free.
-+- Listen to the actual `narration.wav` once at normal speed: pronunciation of names/numbers, no cut words, natural pace. Regenerate (one new take) only for a real speech defect, with the user's OK if credits matter.
-+- Record `voiceId`, `voiceName`, `modelId`, route and take link in the project's production record; ElevenLabs output is the user's generated audio under their ElevenLabs plan terms (commercial use depends on their plan — mention it in the delivery notice).
---- /dev/null
-+++ b/references/video-intake-poll.md
-@@ -0,0 +1,43 @@
-+# Video intake poll (enquete de produção)
-+
-+Whenever the user asks to make/produce a video ("faz um vídeo", "vamos produzir", "make a video", `/directing-stickman-videos` with no full brief), start with this poll **before** any script, research or rendering. Skip only the questions the user already answered in their message (e.g. "B9 9:16 sobre café" skips everything). Ask in the user's language.
-+
-+Use the host's multiple-choice question tool (in Claude Code: `AskUserQuestion`). On hosts without one, show the same options as a short numbered list and wait for the answer.
-+
-+## Step 1 — style and format (one poll, two questions)
-+
-+**Question 1 · Estilo** (single choice)
-+
-+| Option | Description to show |
-+| --- | --- |
-+| B9 · Quadro branco (Recommended) | Desenho ao vivo em fundo creme, traço preto com cores que explicam (azul, vermelho, amarelo, verde). Ideal para explicar ideias, dinheiro, ciência, curiosidades. |
-+| B3 · TV Retrô | Tela CRT antiga, clima de mistério/suspense, silhuetas brancas com toques de vermelho. Ideal para mistérios, casos estranhos, psicologia. |
-+| B7 · Pixel art | Cenas em pixel art estilo videogame, personagem pequeno vivendo a história. Ideal para histórias, lições de vida, jornada/superação. |
-+
-+**Question 2 · Formato** (single choice)
-+
-+| Option | Description to show |
-+| --- | --- |
-+| 9:16 vertical | Shorts, Reels, TikTok. |
-+| 16:9 horizontal | YouTube tradicional. |
-+
-+If the user already said where it will be posted, preselect accordingly (TikTok/Reels/Shorts → 9:16) and skip the question.
-+
-+## Step 2 — viral topic ideas (second poll, after step 1)
-+
-+Generate **4 fresh topic ideas** tailored to the chosen style, format and the user's language/country (Brazilian topics for PT-BR users). Each option:
-+
-+- `label`: a short, hooky working title (≤ 5–6 words).
-+- `description`: the hook in one line + why it can go viral (curiosity gap, surprising number, relatable pain, "ninguém te conta isso"…), and the suggested duration (Shorts 30–60 s; 16:9 60–120 s unless the user asked otherwise).
-+
-+Match the style:
-+
-+- **B9** — explainers that benefit from drawing step by step: money/personal finance, how-something-works, psychology/habits, science curiosities, "por que X acontece".
-+- **B3** — mysteries, unexplained events, creepy-but-true facts, psychology experiments, internet legends (no real private individuals; keep true crime respectful and factual).
-+- **B7** — short stories with a lesson, a character's journey, "e se…" scenarios, motivation through a mini-plot, historical anecdotes.
-+
-+Rules: no repeated ideas within the conversation; no medical/financial promises, defamation or real private people; avoid topics that require copyrighted characters. The user can always type their own topic via "Other".
-+
-+## After the poll
-+
-+Confirm in one line (style · format · topic · duration · narrator language) and continue the selected style's normal workflow. Narration uses [ElevenLabs](elevenlabs-narration.md) by default: choose a fitting voice and say which one. Do not run a third poll for the voice unless the user asks.
---- a/references/b9-live-sketch.md
-+++ b/references/b9-live-sketch.md
-@@ -6,12 +6,28 @@
- 
- ## Visual identity and explanatory method
- 
--- White canvas, organic fine black pen lines, simple expressive round-headed stick figures, handwritten labels and restrained red/gray emphasis. Match visible pen ends, irregularity, face/contour shapes and apparent line weight to the approved references; one width parameter is insufficient.
-+- Light-cream canvas (`#FBF6E9`), organic fine pen lines that are mostly black, simple expressive round-headed stick figures, handwritten labels and **meaningful color accents** in blue, red, yellow and green (see the color update below). Match visible pen ends, irregularity, face/contour shapes and apparent line weight to the approved references; one width parameter is insufficient.
- - The drawing process is the main action: authored strokes grow along their actual paths with semantic onset, within-stroke speed changes, pen lifts and deliberate pauses. Apply the single-pen scheduling rule below across the entire current canvas. Do not scan/reveal a finished picture or animate a completed icon as a substitute for drawing.
- - Build one coherent explanation across adjacent semantic beats when appropriate. Retain useful ink, then add the action, support, comparison, cause and result. New content must explain something; ink count, filled space and continuous decorative lines do not prove richness.
- - Independently draw new story/shot objects. Reuse renderer code, curve algorithms, pen grammar and lettering methods; do not move completed people, phones, beds, brains or icons from another shot/story into the new shot. A same-script ratio adaptation may recompose that shot's original editable strokes and rerender its authored events.
- - Choose people, close-ups, objects, quantities, relationships or steps according to the narration. Do not begin every phrase by redrawing the same head and body. Action clauses should establish the relevant action/contact before peripheral details.
- 
-+## Color update: cream paper and semantic markers
-+
-+This local update supersedes the earlier pure-white canvas and red/gray-only emphasis for **new** B9 films. Re-renders of old approved projects may keep `LEGACY_WHITE_BG` (`#FEFEFC`) if the user wants them unchanged.
-+
-+- **Canvas:** `CANVAS_BG = #FBF6E9`, a light cream paper — slightly warmer than white, never beige/yellow enough to look like a different style. No texture, grid or border.
-+- **Black (`INK #161616`) stays dominant** (roughly 70–85 % of all ink): people, main contours, most handwritten labels, cursor.
-+- **Color carries meaning, chosen with intelligence**, through `pen.add_path(..., role="...")` / `pen.add_label(..., role="...")` or `ink_for(role)`:
-+  - **Blue `#1F5FBF`** — information, process/flow arrows, steps, data, technology, water, cold, calm, trust.
-+  - **Red `#C82B24`** — problem, danger, error, loss/cost, warning, "wrong", crossing-out, the one word that must hit.
-+  - **Yellow `#E8A800`** — idea/insight, energy, light/sun, attention sparks, underlines/starbursts/rays. Use it for **marks around** things, not for long text (lower contrast on cream); short labels of ≤ 2 words are acceptable.
-+  - **Green `#2E8B3F`** — solution, success, growth, money gained, health, nature, checkmarks, "right"/go.
-+- One meaning per color for the **whole film** (if red = "custo", it never means "bom" later). Typical pattern: problem drawn in black with a red mark → blue process arrow → yellow insight spark → green result/check.
-+- Color a whole stroke or a short accent stroke; do not rainbow-color every object, fill large areas, or recolor existing ink mid-shot unless the color change *is* the explanation (e.g., red bar turning green after the fix, drawn as a new stroke).
-+- Captions stay static gray handwritten (`#565656`); selection UI stays `SEL_BLUE` with cream-filled handles.
-+- The pen alphabet now draws Portuguese/Spanish/French accents (ã õ á é ê ç à ü…), all digits 0–9 and `% $ + =`; still verify every glyph actually renders for the chosen language before production.
-+
- ## One pen, across all drawing groups
- 
- New B9 work must visibly feel drawn **one stroke after another**, not like several invisible pens working together. Use one global writing queue for the current canvas, including people, props, lettering, arrows, boxes and late additions. Complete the active path, lift/travel, then begin the next. Serial paths inside each group are insufficient when different groups overlap. Static captions and already-completed ink do not consume the writing queue.
-@@ -48,7 +64,7 @@
- 
- For each spoken semantic unit record: actual speech interval and text → explanatory goal → first meaningful action/contact → newly drawn elements and relations → retained ink → authored stroke onset/speed/pause → necessary edit and why → readable result. Set each target ratio's reading order and layout before rendering. Do not divide speech into equal-time blocks or assign every group a duration solely by path length.
- 
--Use a project-local, inspected code renderer (importing [`scripts/b9_sketch_kit.py`](../scripts/b9_sketch_kit.py) for borderless `#FEFEFC` canvas, `build_rounded_glyph`/`layout_rounded_text` smooth rounded monoline pen lettering, `SerialPen` non-overlapping stroke queue, and `draw_handles`/`draw_cursor`/`draw_b9_caption` for paused-pen continuous 8-handle marquee drags — avoid outer border boxes, background grids, or angular polyline fonts) that consumes editable stroke/event data and verifies `peak_simultaneous_writing == 1` via [`scripts/b9_check_stroke_schedule.py`](../scripts/b9_check_stroke_schedule.py). The shared B1–B4 manifest painter/CLI does **not** implement B9; do not alias `--style B9` to B1, promise an existing generic B9 command, or present a V29 rerender as a new story. The original sample project renderer had historical local imports; `b9_sketch_kit.py` provides the portable drawing/lettering foundation for new stories. Author and verify the needed local implementation before making production claims.
-+Use a project-local, inspected code renderer (importing [`scripts/b9_sketch_kit.py`](../scripts/b9_sketch_kit.py) for borderless light-cream `#FBF6E9` canvas, semantic `ink_for(role)` marker colors, `build_rounded_glyph`/`layout_rounded_text` smooth rounded monoline pen lettering, `SerialPen` non-overlapping stroke queue, and `draw_handles`/`draw_cursor`/`draw_b9_caption` for paused-pen continuous 8-handle marquee drags — avoid outer border boxes, background grids, or angular polyline fonts) that consumes editable stroke/event data and verifies `peak_simultaneous_writing == 1` via [`scripts/b9_check_stroke_schedule.py`](../scripts/b9_check_stroke_schedule.py). The shared B1–B4 manifest painter/CLI does **not** implement B9; do not alias `--style B9` to B1, promise an existing generic B9 command, or present a V29 rerender as a new story. The original sample project renderer had historical local imports; `b9_sketch_kit.py` provides the portable drawing/lettering foundation for new stories. Author and verify the needed local implementation before making production claims.
- 
- Calibrate representative continuous processes from both early and later parts internally, then complete the authorized scope. Reuse valid prior approvals; this is not an extra user approval stage. If the environment cannot actually render the required process, report that specific limitation instead of delivering a static or different-style fallback as B9.
- 
-@@ -60,7 +76,7 @@
- | Growing quantities/components | Meaningful horizontal/local groups | Downward accumulation with readable gaps | New components drawn individually; selection, move, alignment and release readable |
- | Cause/input and outcome | Separate readable regions | Upper/lower regions | Redraw arrows and anchor labels to the actual objects |
- | Physical action/contact | Space for action and supporting surfaces | Recompose close-up/action/result for narrow frame | Hands, props, supports and action direction remain visible |
--| Cumulative ending | Keep start and build a complete outcome | Use vertical layers for start, support and result | Necessary earlier ink retained; complete explanation; white canvas ending |
-+| Cumulative ending | Keep start and build a complete outcome | Use vertical layers for start, support and result | Necessary earlier ink retained; complete explanation; clean cream canvas ending |
- 
- Recompose **original editable geometry**, then rerender actual stroke events. Do not crop, pad, stretch or shrink a finished opposite-ratio picture/video. Preserve each stroke's designed rhythm; redraw relation/contact paths as needed. Calibrate visual pen weight separately from geometric scaling. Move arrows, hands, supports, labels and UI coordinates with their owners; inspect the actual encoded output. Do not shrink all objects to fit or impose identical centering on every scene. Only produce the requested ratio(s).
- 
-@@ -74,7 +90,7 @@
- 
- ## Voice, music, effects and clean ending
- 
--Brian is the approved sample/source-project voice. Preserve accepted audio for that story and ratio adaptations. For a new story, honor explicit language/voice choices before the style's Brian reference/default; use authorized audio suited to that language. Never copy old-story speech into a new script or automatically regenerate an approved recording.
-+Narration provider is [ElevenLabs](elevenlabs-narration.md) by default (connector or API → `scripts/elevenlabs-narrate.mjs`). Brian is the approved sample/source-project voice. Preserve accepted audio for that story and ratio adaptations. For a new story, honor explicit language/voice choices before the style's Brian reference/default; use authorized audio suited to that language. Never copy old-story speech into a new script or automatically regenerate an approved recording.
- 
- Plan restrained short taps, meaningful state cues and soft contact sounds under the voice, with natural breathing when required by the story. Avoid scratchy pencil beds, long scrolling friction and cloth rustle; do not score every pen stroke. Keep useful action feedback and intentional quiet. Preserve approved reference audio and its separate rights records; the new-film default below does not alter existing sample permissions.
- 
-@@ -92,7 +108,7 @@
- 
- Save actual-used track evidence in `music-provenance.json` and ready-to-paste notice/credits in `music-credits.md` (or existing equivalents). A mixed track belongs in `tracks_actually_used`, never `recommended_only` or `not_used`. Record whether the delivery is a local preview or cleared for the declared use, preserve unresolved limitations and listen to the actual encoded mix independently of license checks.
- 
--Use clean cuts between explanation canvases, starting the new drawing when its first mark is visible; no crossfade, transparent duplicate, ghost trail or mixed canvases. End on the story's completed white-canvas explanation, without an automatic fade-to-black. Do not impose the old battery/bed objects on new topics.
-+Use clean cuts between explanation canvases, starting the new drawing when its first mark is visible; no crossfade, transparent duplicate, ghost trail or mixed canvases. End on the story's completed cream-canvas explanation, without an automatic fade-to-black. Do not impose the old battery/bed objects on new topics.
- 
- ## Required handoff
- 
---- a/references/cross-platform-code-animation.md
-+++ b/references/cross-platform-code-animation.md
-@@ -14,7 +14,7 @@
- >      - **B8**: **Exclusively** `--reference` from `assets/b8/olympian-pantheon-v1/` (`zeus`, `poseidon`, `hades`, `athena`, `prometheus`) or `assets/b8/approved-midas-r3-v1/` (**NEVER** pass external non-stickman benchmark frames into character/hand `--reference`!). Enforce the **Pre-Render Cast Library Stickman Audit Gate** (mature oval `#FFFFFF` face + sleeveless Greek tunic + `4–5px` thin solid black single-line stickman arms + zero-finger small round white ball hands across ALL cast & macro hands) and the **6-Beat Cinema Presentation Structure (`0%` flat-floor scissor-walking)** in [`scripts/b8_cinema_presentation_engine.py`](../scripts/b8_cinema_presentation_engine.py).
- >      - **B3, B7, B9**: **100% deterministic procedural code rendering** — `0` AI raster image calls.
- > 5. **VOICE-LED WORD-ONSET RHYTHM (`words.json`), ZERO UNSPOKEN PPT TEXT & MINIMALIST FOCAL BUDGET**:
-->    - **Natural 1× Continuous Speech (`edge-tts-narrate.mjs` `WordBoundary`)**: Synthesize ONE continuous `1×` track (never slow speech or inject artificial silence pauses to inflate runtime) and capture exact millisecond word timestamps into `words.json`.
-+>    - **Natural 1× Continuous Speech (`elevenlabs-narrate.mjs` by default; `edge-tts-narrate.mjs` only as explicit fallback)**: Synthesize ONE continuous `1×` track (never slow speech or inject artificial silence pauses to inflate runtime) and capture exact millisecond word timestamps into `words.json`.
- >    - **Spoken-Word Element Triggering (`wordAt` / `relWordAt`)**: Every new heading phrase, icon, card, prop, arrow, or state flip MUST enter at the exact spoken `word.start` (`relWordAt(words, shotStart, ...)`) when that concept is voiced — **strictly forbid front-loaded `0.12s / 0.30s / 0.45s` machine-gun bursts**.
- >    - **Zero Unspoken PPT Subheaders**: On-screen display text may ONLY distill 1–4 core keywords actually spoken in that beat — never invent extra unspoken explanatory sentences that force eyes and ears to compete.
- >    - **In-Scene Progressive Continuity & Minimalist Budget**: Evolve states in place across consecutive phrases (like B1 `Write -> Edit -> Refresh` or B2 filling an existing blank notepad on spoken words) instead of flashing new card decks every cut; keep at most `1` primary subject + `1` supporting prop/card beside short spoken headings (`>= 55%` clean paper whitespace in `B1, B2, B5, B9`).
-@@ -34,7 +34,8 @@
- | [`scripts/b7_pixel_primitives.py`](../scripts/b7_pixel_primitives.py) & [`scripts/b7_reflective_ending.py`](../scripts/b7_reflective_ending.py) | Official B7 bitmap `GLYPHS`, `BAYER` sky dithering, 2-bone pixel actor, `upscale(img, 6)` (`320×180 -> 1920×1080`), and `EndingPlan` mechanical-key sky typewriter. |
- | [`scripts/b8_midas_replay.py`](../scripts/b8_midas_replay.py) | Reference `60fps` whole-cel compositor helpers (`stamp`, `camera`, `shadow`, `gold`, `material`). |
- | [`scripts/b4-lock-region.mjs`](../scripts/b4-lock-region.mjs) | Locks `before -> after` B4 state edits strictly to the changed pixel region (`outside <= 0.0005`). |
--| [`scripts/edge-tts-narrate.mjs`](../scripts/edge-tts-narrate.mjs) | Continuous `1×` `edge-tts` `WordBoundary` narrator emitting `narration.wav`, `narration.m4a`, real millisecond `words.json`, verbatim `captions.json`, and `timings.json`. |
-+| [`scripts/elevenlabs-narrate.mjs`](../scripts/elevenlabs-narrate.mjs) | **Default narrator.** ElevenLabs take (API `/with-timestamps` or connector take + Scribe words) → same `narration.wav`, `narration.m4a`, `words.json`, `captions.json`, `timings.json` outputs as below. See [ElevenLabs narration](elevenlabs-narration.md). |
-+| [`scripts/edge-tts-narrate.mjs`](../scripts/edge-tts-narrate.mjs) | *Fallback only when the user explicitly chooses it.* Continuous `1×` `edge-tts` `WordBoundary` narrator emitting `narration.wav`, `narration.m4a`, real millisecond `words.json`, verbatim `captions.json`, and `timings.json`. |
- | [`scripts/b5-caption-rig-kit.mjs`](../scripts/b5-caption-rig-kit.mjs) | Official B5 `Instrument-Sans-1.ttf` 2-line word-flash caption engine (`#B5AFA7 -> #1E1C1A` + `#D7372C` box), `16kHz` RMS 3-state mouth sync (`0.0px` drift), `paper.png` ground, single-junction `/|\` below-chin presenter shoulders (`0` dangling rest balls + foreground `drawB5CartoonGlove` on raised gestures only), and `drawB5NormalStickman` / `solveB5LimbIK` bent-elbow left-stage actors. |
- 
- ---
-@@ -49,4 +50,4 @@
- - **B6 · Dynamic Meme Animation**: Persistent `2K` matte-gouache stages + `StageCamera25D` intra-scene `0.95x↔2.26x` accordion whip push-ins over foreground table/counter, whip-pans (`swish` Foley), and pull-backs; closed-contour coats + ~48% chin-anchored meme heads composited **above** Sample-1 `#2B1D19` stick-arms; `b6_caption.py` `ArchivoBlack` captions; ZERO floating sticker price boxes or dark bottom bars.
- - **B7 · 16-Bit Pixel Theater**: `>= 4` multi-shot `320×180` integer pixel metaphors & macro inserts (`px_line`, `px_circle`, `NEAREST` sub-canvas zooms, zero anti-aliased vector shapes) upscaled `6×` to `1920×1080`, ending with mandatory `EndingPlan` sky typewriter + mechanical key ticks.
- - **B8 · Greek Mythology**: `100%` Olympian Stickman Pantheon character lock (`mature oval #FFFFFF face + sleeveless Greek tunic + thin solid black single-line stickman arms + zero-finger small round white ball hands`, verified on a pre-render Cast Audit Board) staged inside the **6-Beat Cinema Presentation Structure (`0%` flat-floor scissor-walking)** via `scripts/b8_cinema_presentation_engine.py` and restrained `scripts/b8_captions.py` cinema subtitles (zero dark bottom box).
--- **B9 · Whiteboard Sketch**: Borderless pure `#FEFEFC` canvas at `2×` supersampling, smooth rounded mixed-case pen alphabet (`scripts/b9_sketch_kit.py`), strict sequential single-pen stroke queue (`b9_check_stroke_schedule.py` `peak_simultaneous_writing == 1`), and mandatory paused-pen live mouse marquee selection + 8-handle drag/resize editing.
-+- **B9 · Whiteboard Sketch**: Borderless light-cream `#FBF6E9` canvas (black-dominant ink + semantic blue/red/yellow/green markers via `ink_for(role)`) at `2×` supersampling, smooth rounded mixed-case pen alphabet (`scripts/b9_sketch_kit.py`), strict sequential single-pen stroke queue (`b9_check_stroke_schedule.py` `peak_simultaneous_writing == 1`), and mandatory paused-pen live mouse marquee selection + 8-handle drag/resize editing.
