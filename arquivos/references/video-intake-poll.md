@@ -6,7 +6,7 @@ Use the host's multiple-choice question tool (in Claude Code: `AskUserQuestion`)
 
 **Nothing is spent before step 4 is answered:** no speech generation, no voice previews, no transcription. Listing voices and `estimate_only` price checks are free and allowed.
 
-## Step 1 — style and format (one poll, two questions)
+## Step 1 — style, format and duration (one poll, three questions)
 
 **Question 1 · Estilo** (single choice)
 
@@ -25,12 +25,23 @@ Use the host's multiple-choice question tool (in Claude Code: `AskUserQuestion`)
 
 If the user already said where it will be posted, preselect accordingly (TikTok/Reels/Shorts → 9:16) and skip the question.
 
+**Question 3 · Duração** (single choice; the tool's "Other" is the custom field: tell the user in the question text to type any time there, e.g. "40 s" or "1 min 20")
+
+| Option | Description to show |
+| --- | --- |
+| 30 s | Curto e direto, ideal para Shorts/Reels/TikTok. |
+| 45 s (Recommended for 9:16) | Tempo bom para história com virada no final. |
+| 60 s (Recommended for 16:9) | Mais espaço para explicar e mostrar exemplos. |
+| 90 s | Explicação mais completa. |
+
+Mark "(Recommended)" only on the option that matches the chosen format. Accept any custom time the user types (seconds or minutes); if it is outside 15 s–5 min, confirm once before writing. This duration is the **target length of the whole video**, since the video ends when the narration ends.
+
 ## Step 2 — viral topic ideas (second poll)
 
 Generate **4 fresh topic ideas** tailored to the chosen style, format and the user's language/country (Brazilian topics for PT-BR users). Each option:
 
 - `label`: a short, hooky working title (≤ 5–6 words).
-- `description`: the hook in one line + why it can go viral (curiosity gap, surprising number, relatable pain, "ninguém te conta isso"…), and the suggested duration (Shorts 30–60 s; 16:9 60–120 s unless the user asked otherwise).
+- `description`: the hook in one line + why it can go viral (curiosity gap, surprising number, relatable pain, "ninguém te conta isso"…), fitting the chosen duration (do not suggest a different length).
 
 Match the style:
 
@@ -42,7 +53,7 @@ Rules: no repeated ideas within the conversation; no medical/financial promises,
 
 ## Step 3 — script approval (third poll)
 
-Write the full narration script for the chosen topic **before** choosing or generating any voice. Show it in the chat message right before the poll, numbered by line, exactly as it will be spoken (numbers as the caption form, e.g. "1%"; note the spoken form only if it is unusual). Include the estimated spoken duration (≈ 2.6–2.8 words per second in PT-BR) and the character count of the spoken text.
+Write the full narration script for the chosen topic **before** choosing or generating any voice. Show it in the chat message right before the poll, numbered by line, exactly as it will be spoken (numbers as the caption form, e.g. "1%"; note the spoken form only if it is unusual). Size the script to the chosen duration: about **2.7 spoken words per second in PT-BR** (≈ 160 words per minute; ≈ 2.5 words/s in English), minus ~0.5 s for the end tail. Show the target, the word count, the estimated spoken duration and the character count. Keep the estimate within ±10% of the target; after the real take exists, report its actual length and do not regenerate the voice only to hit the target exactly (if it is more than 15% off, offer to adjust the script, with the extra credit cost).
 
 Ask one question · **Roteiro**:
 
@@ -67,7 +78,7 @@ Ask one question · **Roteiro**:
 
 ## After the poll
 
-Confirm in one line (style · format · topic · duration · voice · credits) and continue the selected style's normal workflow.
+Confirm in one line (style · format · duration · topic · voice · credits) and continue the selected style's normal workflow.
 
 ## Production defaults that come from this user (apply to every B style)
 
