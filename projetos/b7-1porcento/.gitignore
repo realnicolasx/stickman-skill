@@ -1,0 +1,3 @@
+build/
+audio/tts_lines/
+src/__pycache__/

@@ -1,0 +1,60 @@
+{
+ "voiceId": "n9GADn5TrSv4PGagA3My",
+ "voiceName": "Anthony - Composed, Smooth Storyteller",
+ "modelId": "eleven_multilingual_v2",
+ "languageCode": "pt",
+ "leadSec": 0.0,
+ "tailSec": 0.45,
+ "lines": [
+  {
+   "shot": 1,
+   "text": "E se você ficasse só um por cento melhor por dia?",
+   "caption": "E se você ficasse só 1% melhor por dia?"
+  },
+  {
+   "shot": 2,
+   "text": "Uma página de livro. Uma flexão. Dez minutos de estudo.",
+   "caption": "Uma página de livro. Uma flexão. Dez minutos de estudo."
+  },
+  {
+   "shot": 3,
+   "text": "No primeiro dia, ninguém percebe. Nem você.",
+   "caption": "No primeiro dia, ninguém percebe. Nem você."
+  },
+  {
+   "shot": 4,
+   "text": "No trigésimo dia, parece que nada mudou.",
+   "caption": "No 30º dia, parece que nada mudou."
+  },
+  {
+   "shot": 5,
+   "text": "Mas um por cento não soma. Ele multiplica.",
+   "caption": "Mas 1% não soma. Ele multiplica."
+  },
+  {
+   "shot": 6,
+   "text": "Depois de um ano, você não fica trezentos e sessenta e cinco por cento melhor.",
+   "caption": "Depois de um ano, você não fica 365% melhor."
+  },
+  {
+   "shot": 7,
+   "text": "Fica trinta e sete vezes melhor.",
+   "caption": "Fica 37 vezes melhor."
+  },
+  {
+   "shot": 8,
+   "text": "E o contrário também vale.",
+   "caption": "E o contrário também vale."
+  },
+  {
+   "shot": 9,
+   "text": "Um por cento pior por dia, e em um ano quase nada sobra.",
+   "caption": "1% pior por dia, e em um ano quase nada sobra."
+  },
+  {
+   "shot": 10,
+   "text": "Você não precisa de um dia perfeito. Só precisa do um por cento de hoje.",
+   "caption": "Você não precisa de um dia perfeito. Só precisa do 1% de hoje."
+  }
+ ]
+}
